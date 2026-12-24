@@ -38,3 +38,7 @@ Deno.test("Fahrt braucht minustunden!", () => {
   auto.setGeschwindigkeit(100);
   assertThrows(() => auto.fahre(-1), Error);
 });
+
+Deno.test("maxGeschwindigkeit darf nicht negativ sein", () => {
+  assertThrows(() => new Fahrzeug("Steyr", 0, -10), Error);
+});

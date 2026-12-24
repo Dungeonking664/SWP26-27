@@ -1,5 +1,4 @@
-// HÜ-Domäne UE 2: Kapselung & Invarianten am Fahrzeug.
-// Dein Job: die Invarianten fail-fast sichern, bis fahrzeug_test.ts grün ist.
+// HÜ-Domäne UE 2: Kapselung & Invarianten am Fahrzeug (fail-fast).
 export class Fahrzeug {
   readonly marke: string;
   private _kmStand: number;
@@ -13,6 +12,9 @@ export class Fahrzeug {
   ) {
     if (kmStand < 0) {
       throw new Error("kmStand darf nicht negativ sein.");
+    }
+    if (maxGeschwindigkeit < 0) {
+      throw new Error("maxGeschwindigkeit darf nicht negativ sein.");
     }
 
     this.marke = marke;
@@ -36,7 +38,7 @@ export class Fahrzeug {
     this._geschwindigkeit = v;
   }
 
-  // TODO HÜ: erhöht kmStand um geschwindigkeit * stunden.
+  // Erhöht kmStand um geschwindigkeit * stunden (keine Rückwärtsfahrt).
   fahre(stunden: number): void {
     if (stunden < 0) {
       throw new Error("Fahrzeit darf nicht negativ sein.");
